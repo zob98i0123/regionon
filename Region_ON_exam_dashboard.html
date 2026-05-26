@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Region ON — Шалгалтын Үр Дүн 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a; --card: #111827; --card2: #161d2e; --border: #1e2d45;
+    --accent: #f59e0b; --text: #f1f5f9; --muted: #64748b;
+    --апут: #f59e0b; --сббт: #3b82f6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--text);min-height:100vh;}
+  .header{background:linear-gradient(135deg,#0f172a,#1e3a5f);border-bottom:1px solid var(--border);padding:24px 36px;display:flex;align-items:center;justify-content:space-between;}
+  .header h1{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;letter-spacing:3px;background:linear-gradient(90deg,#f59e0b,#fbbf24);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+  .header p{color:var(--muted);font-size:0.8rem;margin-top:3px;letter-spacing:1px;}
+  .hstats{display:flex;gap:28px;}
+  .hstat{text-align:center;}
+  .hstat-num{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--accent);line-height:1;}
+  .hstat-lbl{font-size:0.68rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+  .main{padding:28px 36px;max-width:1600px;margin:0 auto;}
+  .tabs{display:flex;gap:4px;margin-bottom:24px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:5px;width:fit-content;}
+  .tab-btn{padding:9px 20px;border-radius:8px;cursor:pointer;font-size:0.82rem;font-weight:700;color:var(--muted);transition:all 0.2s;background:none;border:none;font-family:'DM Sans',sans-serif;letter-spacing:0.5px;}
+  .tab-btn.active{background:var(--accent);color:#000;}
+  .tab-btn:hover:not(.active){color:var(--text);background:var(--border);}
+  .tab-content{display:none;animation:fadeIn 0.3s ease;}
+  .tab-content.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;}
+  .card h2{font-size:0.75rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px;}
+  .grid6{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px;}
+  .metric{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;position:relative;overflow:hidden;}
+  .metric::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+  .metric.gold::before{background:linear-gradient(90deg,#f59e0b,#fbbf24);}
+  .metric.blue::before{background:linear-gradient(90deg,#3b82f6,#60a5fa);}
+  .metric.green::before{background:linear-gradient(90deg,#10b981,#34d399);}
+  .metric.red::before{background:linear-gradient(90deg,#ef4444,#f87171);}
+  .metric-lbl{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;}
+  .metric-val{font-family:'Bebas Neue',sans-serif;font-size:2.6rem;line-height:1;}
+  .metric.gold .metric-val{color:#f59e0b;} .metric.blue .metric-val{color:#60a5fa;}
+  .metric.green .metric-val{color:#34d399;} .metric.red .metric-val{color:#f87171;}
+  .metric-sub{font-size:0.75rem;color:var(--muted);margin-top:6px;}
+  .sec-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+  .sec-name{font-size:0.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px;}
+  .sec-pct{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;}
+  .sec-bar{width:100%;height:4px;background:var(--border);border-radius:2px;margin-top:8px;overflow:hidden;}
+  .sec-bar-fill{height:100%;border-radius:2px;}
+  .bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .bar-lbl{font-size:0.78rem;color:var(--muted);width:120px;flex-shrink:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .bar-track{flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden;}
+  .bar-fill{height:100%;border-radius:4px;}
+  .bar-pct{font-size:0.75rem;font-weight:700;width:42px;text-align:right;flex-shrink:0;}
+  .dist-wrap{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:10px;}
+  .dist-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;}
+  .dist-bar{width:100%;border-radius:4px 4px 0 0;min-height:4px;}
+  .dist-range{font-size:0.63rem;color:var(--muted);text-align:center;}
+  .dist-count{font-size:0.72rem;font-weight:800;}
+  .rank-table{width:100%;border-collapse:collapse;}
+  .rank-table th{font-size:0.67rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;padding:8px 10px;text-align:left;border-bottom:1px solid var(--border);}
+  .rank-table td{padding:9px 10px;font-size:0.82rem;border-bottom:1px solid rgba(30,45,69,0.5);}
+  .rank-table tr:last-child td{border-bottom:none;}
+  .rank-table tr:hover td{background:rgba(255,255,255,0.02);}
+  .rnum{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--muted);}
+  .rnum.top{color:var(--accent);}
+  .score-pill{display:inline-block;padding:3px 10px;border-radius:6px;font-size:0.82rem;font-weight:900;}
+  .badge-апут{background:rgba(245,158,11,0.12);color:var(--апут);padding:2px 8px;border-radius:5px;font-size:0.72rem;font-weight:800;}
+  .badge-сббт{background:rgba(59,130,246,0.12);color:var(--сббт);padding:2px 8px;border-radius:5px;font-size:0.72rem;font-weight:800;}
+  .search-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+  .search-input{flex:1;min-width:150px;background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:9px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:0.83rem;outline:none;transition:border 0.2s;}
+  .search-input:focus{border-color:var(--accent);}
+  .search-input::placeholder{color:var(--muted);}
+  .co-row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--border);}
+  .co-row:last-child{border-bottom:none;padding-bottom:0;}
+  .co-name{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:2px;}
+  .co-stats{display:flex;gap:20px;}
+  .cstat{text-align:center;}
+  .cstat-val{font-size:1.05rem;font-weight:800;}
+  .cstat-lbl{font-size:0.68rem;color:var(--muted);}
+  .retry-notice{padding:14px 18px;background:rgba(247,37,133,0.08);border:1px solid rgba(247,37,133,0.2);border-radius:12px;display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  .retry-notice span{font-size:1.3rem;}
+  .retry-notice-text strong{display:block;font-size:0.9rem;color:#f72585;}
+  .retry-notice-text small{font-size:0.75rem;color:var(--muted);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>REGION ON — ШАЛГАЛТЫН ҮР ДҮН</h1>
+    <p>АПУТ · СББТ — 2026 ОН · НИЙТ 46 ОРОЛЦОГЧ</p>
+  </div>
+  <div class="hstats">
+    <div class="hstat"><div class="hstat-num">46</div><div class="hstat-lbl">Нийт</div></div>
+    <div class="hstat"><div class="hstat-num">71.8</div><div class="hstat-lbl">Дундаж</div></div>
+    <div class="hstat"><div class="hstat-num">74%</div><div class="hstat-lbl">Тэнцсэн</div></div>
+    <div class="hstat"><div class="hstat-num">100</div><div class="hstat-lbl">Хамгийн өндөр</div></div>
+  </div>
+  </div>
+</div>
+  </div>
+</div>
+  </div>
+</div>
+</div>
+
+<div class="main">
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('overview',this)">📊 Ерөнхий</button>
+  <button class="tab-btn" onclick="showTab('leaderboard',this)">🏆 Жагсаалт</button>
+  <button class="tab-btn" onclick="showTab('sections',this)">📌 Бүлгүүд</button>
+  <button class="tab-btn" onclick="showTab('company',this)">🏢 Компани</button>
+  <button class="tab-btn" onclick="showTab('retry',this)" style="color:#f72585">🔄 Дахин сургалтанд суух</button>
+</div>
+
+<!-- OVERVIEW -->
+<div id="tab-overview" class="tab-content active">
+  <div class="grid4">
+    <div class="metric gold"><div class="metric-lbl">Дундаж оноо</div><div class="metric-val" id="m-avg">—</div><div class="metric-sub">100-аас</div></div>
+    <div class="metric green"><div class="metric-lbl">Тэнцсэн (60+)</div><div class="metric-val" id="m-pass">—</div><div class="metric-sub" id="m-pass-sub"></div></div>
+    <div class="metric blue"><div class="metric-lbl">Хамгийн өндөр</div><div class="metric-val" id="m-top">—</div><div class="metric-sub" id="m-top-name"></div></div>
+    <div class="metric red"><div class="metric-lbl">Тэнцээгүй</div><div class="metric-val" id="m-fail">—</div><div class="metric-sub" id="m-fail-sub"></div></div>
+  </div>
+  <div class="grid6" id="sec-overview"></div>
+  <div class="grid2">
+    <div class="card"><h2>📊 Оноогоор хуваарилалт</h2><div class="dist-wrap" id="dist-chart"></div></div>
+    <div class="card"><h2>🏢 АПУТ vs СББТ</h2><div id="co-compare"></div></div>
+  </div>
+</div>
+
+<!-- LEADERBOARD -->
+<div id="tab-leaderboard" class="tab-content">
+  <div class="card">
+    <h2>🏆 Бүх оролцогчдын жагсаалт</h2>
+    <div class="search-row">
+      <input class="search-input" id="ldr-search" type="text" placeholder="🔍 Нэрээр хайх..." oninput="applyLeaderFilter()">
+      <button class="tab-btn active" id="lf-all" onclick="setLF('all',this)">Бүгд</button>
+      <button class="tab-btn" id="lf-aput" onclick="setLF('АПУТ',this)" style="color:var(--апут)">АПУТ</button>
+      <button class="tab-btn" id="lf-sbbt" onclick="setLF('СББТ',this)" style="color:var(--сббт)">СББТ</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="rank-table">
+        <thead><tr>
+          <th>#</th><th>Нэр</th><th>Компани</th><th>Нийт оноо</th>
+          <th style="color:#a78bfa">Сув.мод</th>
+          <th style="color:#60a5fa">Availability</th>
+          <th style="color:#34d399">Affordability</th>
+          <th style="color:#f59e0b">Quality</th>
+          <th style="color:#c084fc">Visibility</th>
+          <th style="color:#f87171">PICOS</th>
+          <th style="color:#fbbf24">EOE</th>
+          <th>Дүн</th>
+        </tr></thead>
+        <tbody id="ldr-body"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- SECTIONS -->
+<div id="tab-sections" class="tab-content">
+  <div id="sec-cards"></div>
+</div>
+
+<!-- COMPANY -->
+<div id="tab-company" class="tab-content">
+  <div class="grid2">
+    <div class="card">
+      <h2>📊 АПУТ — Бүлгийн дундаж</h2>
+      <div id="aput-sec-bars"></div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+        <table class="rank-table"><thead><tr><th>#</th><th>Нэр</th><th>Оноо</th><th>Дүн</th></tr></thead>
+        <tbody id="aput-table"></tbody></table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📊 СББТ — Бүлгийн дундаж</h2>
+      <div id="sbbt-sec-bars"></div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
+        <table class="rank-table"><thead><tr><th>#</th><th>Нэр</th><th>Оноо</th><th>Дүн</th></tr></thead>
+        <tbody id="sbbt-table"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RETRY -->
+<div id="tab-retry" class="tab-content">
+  <div class="retry-notice">
+    <span>⚠️</span>
+    <div class="retry-notice-text">
+      <strong>Дахин сургалтанд суух шаардлагатай</strong>
+      <small>Аль нэг бүлгээс 59.5%-аас доош оноо авсан оролцогчид тухайн бүлгийн сургалтанд дахин суух шаардлагатай.</small>
+    </div>
+  </div>
+  <div id="retry-cards"></div>
+</div>
+</div>
+
+<script>
+const data = [{"name": "Батэрдэнэ", "co": "АПУТ", "score": 100, "mod": 100.0, "avail": 100.0, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 100.0, "eoe": 100.0}, {"name": "Нямхүү", "co": "АПУТ", "score": 100, "mod": 100.0, "avail": 100.0, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 100.0, "eoe": 100.0}, {"name": "Нямхүү", "co": "АПУТ", "score": 100, "mod": 100.0, "avail": 100.0, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 100.0, "eoe": 100.0}, {"name": "Ц. Ганзориг", "co": "АПУТ", "score": 98, "mod": 100.0, "avail": 85.7, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 100.0, "eoe": 100.0}, {"name": "Хосбаяр", "co": "АПУТ", "score": 94, "mod": 100.0, "avail": 71.4, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 75.0, "eoe": 100.0}, {"name": "Азжаргал М.", "co": "АПУТ", "score": 94, "mod": 100.0, "avail": 71.4, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 75.0, "eoe": 100.0}, {"name": "Ууганцэцэг", "co": "АПУТ", "score": 94, "mod": 100.0, "avail": 85.7, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 50.0, "eoe": 100.0}, {"name": "Бөхбат", "co": "АПУТ", "score": 92, "mod": 93.3, "avail": 71.4, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 75.0, "eoe": 100.0}, {"name": "Э.Уянга", "co": "АПУТ", "score": 91, "mod": 100.0, "avail": 100.0, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 50.0, "eoe": 83.3}, {"name": "Уранчимэг", "co": "АПУТ", "score": 90, "mod": 86.7, "avail": 42.9, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 100.0, "eoe": 100.0}, {"name": "Б.Уранцэцэг", "co": "АПУТ", "score": 89, "mod": 93.3, "avail": 85.7, "afford": 100.0, "qual": 80.0, "vis": 100.0, "picos": 50.0, "eoe": 100.0}, {"name": "Б.Нямсүх", "co": "АПУТ", "score": 87, "mod": 93.3, "avail": 100.0, "afford": 100.0, "qual": 100.0, "vis": 100.0, "picos": 100.0, "eoe": 66.7}, {"name": "Азхүү", "co": "АПУТ", "score": 87, "mod": 93.3, "avail": 85.7, "afford": 100.0, "qual": 80.0, "vis": 100.0, "picos": 25.0, "eoe": 100.0}, {"name": "Ганхуяг", "co": "АПУТ", "score": 85, "mod": 100.0, "avail": 85.7, "afford": 100.0, "qual": 100.0, "vis": 80.0, "picos": 100.0, "eoe": 66.7}, {"name": "Сайнаа", "co": "АПУТ", "score": 85, "mod": 86.7, "avail": 85.7, "afford": 100.0, "qual": 80.0, "vis": 100.0, "picos": 25.0, "eoe": 100.0}, {"name": "Г.Өлзийсүрэн", "co": "АПУТ", "score": 85, "mod": 86.7, "avail": 85.7, "afford": 100.0, "qual": 80.0, "vis": 100.0, "picos": 25.0, "eoe": 100.0}, {"name": "Э.Лхагвасүрэн", "co": "АПУТ", "score": 83, "mod": 93.3, "avail": 85.7, "afford": 100.0, "qual": 80.0, "vis": 80.0, "picos": 75.0, "eoe": 66.7}, {"name": "Болормаа", "co": "АПУТ", "score": 83, "mod": 100.0, "avail": 85.7, "afford": 100.0, "qual": 100.0, "vis": 80.0, "picos": 50.0, "eoe": 66.7}, {"name": "Уянга", "co": "АПУТ", "score": 83, "mod": 100.0, "avail": 71.4, "afford": 50.0, "qual": 80.0, "vis": 80.0, "picos": 50.0, "eoe": 100.0}, {"name": "Ариунбаатар", "co": "АПУТ", "score": 81, "mod": 93.3, "avail": 85.7, "afford": 75.0, "qual": 80.0, "vis": 80.0, "picos": 0.0, "eoe": 100.0}, {"name": "Адиятогтох", "co": "АПУТ", "score": 80, "mod": 100.0, "avail": 85.7, "afford": 100.0, "qual": 80.0, "vis": 80.0, "picos": 50.0, "eoe": 66.7}, {"name": "Баттүвшин", "co": "АПУТ", "score": 78, "mod": 93.3, "avail": 57.1, "afford": 100.0, "qual": 80.0, "vis": 100.0, "picos": 25.0, "eoe": 83.3}, {"name": "Бум-Эрдэнэ", "co": "АПУТ", "score": 76, "mod": 93.3, "avail": 57.1, "afford": 75.0, "qual": 80.0, "vis": 40.0, "picos": 25.0, "eoe": 100.0}, {"name": "Батмөнх", "co": "АПУТ", "score": 76, "mod": 93.3, "avail": 71.4, "afford": 25.0, "qual": 100.0, "vis": 80.0, "picos": 50.0, "eoe": 83.3}, {"name": "Б.Дэлгэрмаа", "co": "АПУТ", "score": 75, "mod": 100.0, "avail": 71.4, "afford": 50.0, "qual": 100.0, "vis": 60.0, "picos": 25.0, "eoe": 83.3}, {"name": "Хайратбек", "co": "АПУТ", "score": 73, "mod": 93.3, "avail": 42.9, "afford": 100.0, "qual": 20.0, "vis": 60.0, "picos": 50.0, "eoe": 83.3}, {"name": "Жаргалсүрэн", "co": "АПУТ", "score": 71, "mod": 93.3, "avail": 71.4, "afford": 75.0, "qual": 60.0, "vis": 80.0, "picos": 50.0, "eoe": 66.7}, {"name": "Чимэдцэеэ", "co": "АПУТ", "score": 71, "mod": 80.0, "avail": 71.4, "afford": 100.0, "qual": 80.0, "vis": 60.0, "picos": 0.0, "eoe": 83.3}, {"name": "Чулуунбат", "co": "АПУТ", "score": 68, "mod": 93.3, "avail": 42.9, "afford": 50.0, "qual": 80.0, "vis": 80.0, "picos": 25.0, "eoe": 66.7}, {"name": "Н.Дэмчиг", "co": "АПУТ", "score": 67, "mod": 86.7, "avail": 57.1, "afford": 75.0, "qual": 80.0, "vis": 100.0, "picos": 25.0, "eoe": 50.0}, {"name": "В.маргад", "co": "АПУТ", "score": 66, "mod": 86.7, "avail": 71.4, "afford": 100.0, "qual": 100.0, "vis": 80.0, "picos": 75.0, "eoe": 33.3}, {"name": "Алтангэрэл", "co": "АПУТ", "score": 64, "mod": 66.7, "avail": 71.4, "afford": 50.0, "qual": 60.0, "vis": 40.0, "picos": 25.0, "eoe": 66.7}, {"name": "Амаржаргал", "co": "АПУТ", "score": 61, "mod": 100.0, "avail": 57.1, "afford": 50.0, "qual": 80.0, "vis": 80.0, "picos": 25.0, "eoe": 33.3}, {"name": "Эрдэнэбат", "co": "СББТ", "score": 60, "mod": 66.7, "avail": 71.4, "afford": 100.0, "qual": 80.0, "vis": 60.0, "picos": 50.0, "eoe": 33.3}, {"name": "Тоогий", "co": "АПУТ", "score": 59, "mod": 93.3, "avail": 42.9, "afford": 75.0, "qual": 80.0, "vis": 20.0, "picos": 25.0, "eoe": 50.0}, {"name": "Машбат", "co": "АПУТ", "score": 54, "mod": 66.7, "avail": 85.7, "afford": 50.0, "qual": 100.0, "vis": 80.0, "picos": 50.0, "eoe": 16.7}, {"name": "Доржням", "co": "АПУТ", "score": 53, "mod": 53.3, "avail": 57.1, "afford": 75.0, "qual": 100.0, "vis": 80.0, "picos": 25.0, "eoe": 33.3}, {"name": "Сайэбаяр", "co": "АПУТ", "score": 50, "mod": 46.7, "avail": 57.1, "afford": 75.0, "qual": 40.0, "vis": 20.0, "picos": 25.0, "eoe": 66.7}, {"name": "Номин Эрдэнэ", "co": "АПУТ", "score": 49, "mod": 66.7, "avail": 42.9, "afford": 25.0, "qual": 80.0, "vis": 20.0, "picos": 25.0, "eoe": 50.0}, {"name": "Дагиймаа", "co": "АПУТ", "score": 48, "mod": 73.3, "avail": 57.1, "afford": 50.0, "qual": 20.0, "vis": 40.0, "picos": 50.0, "eoe": 33.3}, {"name": "Пүрэвсүрэн", "co": "АПУТ", "score": 43, "mod": 60.0, "avail": 57.1, "afford": 100.0, "qual": 60.0, "vis": 40.0, "picos": 25.0, "eoe": 16.7}, {"name": "Чинзориш", "co": "СББТ", "score": 43, "mod": 53.3, "avail": 28.6, "afford": 25.0, "qual": 80.0, "vis": 60.0, "picos": 75.0, "eoe": 33.3}, {"name": "Гэрэлмаа", "co": "АПУТ", "score": 42, "mod": 53.3, "avail": 42.9, "afford": 75.0, "qual": 80.0, "vis": 20.0, "picos": 0.0, "eoe": 33.3}, {"name": "Сувдэрдэнэ", "co": "АПУТ", "score": 41, "mod": 80.0, "avail": 42.9, "afford": 75.0, "qual": 60.0, "vis": 80.0, "picos": 0.0, "eoe": 0.0}, {"name": "Mu", "co": "СББТ", "score": 22, "mod": 33.3, "avail": 0.0, "afford": 25.0, "qual": 40.0, "vis": 20.0, "picos": 25.0, "eoe": 16.7}, {"name": "Му", "co": "АПУТ", "score": 12, "mod": 20.0, "avail": 0.0, "afford": 0.0, "qual": 20.0, "vis": 20.0, "picos": 0.0, "eoe": 16.7}];
+
+const sections = [
+  {key:'mod',  label:'Сувгийн мод',  color:'#a78bfa'},
+  {key:'avail',label:'Availability', color:'#60a5fa'},
+  {key:'afford',label:'Affordability',color:'#34d399'},
+  {key:'qual', label:'Quality',       color:'#f59e0b'},
+  {key:'vis',  label:'Visibility',    color:'#c084fc'},
+  {key:'picos',label:'PICOS',         color:'#f87171'},
+  {key:'eoe',  label:'EOE',           color:'#fbbf24'},
+];
+
+function avg(arr){ return arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : 0; }
+function pctColor(v){ return v>=79.5?'#43e97b':v>=59.5?'#f9c74f':'#f87171'; }
+function scoreColor(s){ return s>=79.5?'#43e97b':s>=59.5?'#f9c74f':'#f87171'; }
+
+function secBadge(v){
+  const c=pctColor(v);
+  return `<span style="display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.8rem;font-weight:900;color:${c};background:${c}22">${v.toFixed(1)}%</span>`;
+}
+function scorePill(s){
+  const c=scoreColor(s);
+  return `<span class="score-pill" style="background:${c}22;color:${c}">${s}</span>`;
+}
+function badge(co){
+  return co==='АПУТ'?`<span class="badge-апут">АПУТ</span>`:`<span class="badge-сббт">СББТ</span>`;
+}
+
+// OVERVIEW
+function initOverview(){
+  const scores=data.map(d=>d.score);
+  const avg_s=avg(scores);
+  const passed=data.filter(d=>d.score>=60);
+  const failed=data.filter(d=>d.score<60);
+  const top=data.reduce((a,b)=>a.score>b.score?a:b);
+
+  document.getElementById('m-avg').textContent=avg_s.toFixed(1);
+  document.getElementById('m-pass').textContent=passed.length;
+  document.getElementById('m-pass-sub').textContent=Math.round(passed.length/data.length*100)+'% тэнцсэн';
+  document.getElementById('m-top').textContent=top.score;
+  document.getElementById('m-top-name').textContent=top.name+' — '+top.co;
+  document.getElementById('m-fail').textContent=failed.length;
+  document.getElementById('m-fail-sub').textContent=Math.round(failed.length/data.length*100)+'% тэнцээгүй';
+
+  const secOv=document.getElementById('sec-overview');
+  sections.forEach(s=>{
+    const a=avg(data.map(d=>d[s.key]));
+    secOv.innerHTML+=`<div class="sec-card">
+      <div class="sec-name">${s.label}</div>
+      <div class="sec-pct" style="color:${s.color}">${a.toFixed(0)}%</div>
+      <div class="sec-bar"><div class="sec-bar-fill" style="width:${a}%;background:${s.color}"></div></div>
+    </div>`;
+  });
+
+  // Distribution
+  const ranges=[[0,49],[50,59],[60,69],[70,79],[80,100]];
+  const labels=['0-49','50-59','60-69','70-79','80+'];
+  const colors=['#f87171','#f97316','#f9c74f','#43e97b','#3b82f6'];
+  const counts=ranges.map(([lo,hi])=>data.filter(d=>d.score>=lo&&d.score<=hi).length);
+  const maxC=Math.max(...counts);
+  const dist=document.getElementById('dist-chart');
+  counts.forEach((c,i)=>{
+    dist.innerHTML+=`<div class="dist-col">
+      <div class="dist-count">${c}</div>
+      <div class="dist-bar" style="height:${maxC?Math.max(c/maxC*90,4):4}px;background:${colors[i]}"></div>
+      <div class="dist-range">${labels[i]}</div>
+    </div>`;
+  });
+
+  // Company compare
+  const co=document.getElementById('co-compare');
+  [['АПУТ','var(--апут)'],['СББТ','var(--сббт)']].forEach(([name,color])=>{
+    const arr=data.filter(d=>d.co===name);
+    const a=avg(arr.map(d=>d.score));
+    const p=arr.filter(d=>d.score>=60).length;
+    const t=Math.max(...arr.map(d=>d.score));
+    co.innerHTML+=`<div class="co-row">
+      <div>
+        <div class="co-name" style="color:${color}">${name}</div>
+        <div style="font-size:0.72rem;color:var(--muted)">${arr.length} оролцогч</div>
+      </div>
+      <div class="co-stats">
+        <div class="cstat"><div class="cstat-val" style="color:${color}">${a.toFixed(1)}</div><div class="cstat-lbl">Дундаж</div></div>
+        <div class="cstat"><div class="cstat-val" style="color:#43e97b">${p}</div><div class="cstat-lbl">Тэнцсэн</div></div>
+        <div class="cstat"><div class="cstat-val">${t}</div><div class="cstat-lbl">Хамгийн өндөр</div></div>
+      </div>
+    </div>`;
+  });
+}
+
+// LEADERBOARD
+let lf='all';
+function setLF(f,btn){
+  lf=f;
+  document.querySelectorAll('#tab-leaderboard .tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applyLeaderFilter();
+}
+function applyLeaderFilter(){
+  const search=(document.getElementById('ldr-search').value||'').toLowerCase();
+  let rows=data;
+  if(lf==='АПУТ') rows=rows.filter(d=>d.co==='АПУТ');
+  else if(lf==='СББТ') rows=rows.filter(d=>d.co==='СББТ');
+  if(search) rows=rows.filter(d=>d.name.toLowerCase().includes(search));
+  renderLeader(rows);
+}
+function renderLeader(rows){
+  const sorted=[...rows].sort((a,b)=>b.score-a.score);
+  const allSorted=[...data].sort((a,b)=>b.score-a.score);
+  const tbody=document.getElementById('ldr-body');
+  tbody.innerHTML='';
+  sorted.forEach(d=>{
+    const i=allSorted.indexOf(d);
+    const rc=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+    const rl=i===0?'🥇':i===1?'🥈':i===2?'🥉':(i+1);
+    const secs=sections.map(s=>secBadge(d[s.key])).join('</td><td>');
+    const dun=d.score>=60?'✅ Тэнцсэн':'❌ Тэнцээгүй';
+    tbody.innerHTML+=`<tr>
+      <td><span class="rnum ${i<3?'top':''}">${rl}</span></td>
+      <td style="font-weight:700">${d.name}</td>
+      <td>${badge(d.co)}</td>
+      <td>${scorePill(d.score)}</td>
+      <td>${secs}</td>
+      <td style="font-size:0.75rem;color:var(--muted);white-space:nowrap">${dun}</td>
+    </tr>`;
+  });
+}
+
+// SECTIONS TAB
+function initSections(){
+  const el=document.getElementById('sec-cards');
+  sections.forEach(s=>{
+    const aputArr=data.filter(d=>d.co==='АПУТ');
+    const sbbtArr=data.filter(d=>d.co==='СББТ');
+    const aputAvg=avg(aputArr.map(d=>d[s.key]));
+    const sbbtAvg=avg(sbbtArr.map(d=>d[s.key]));
+    const totalAvg=avg(data.map(d=>d[s.key]));
+    const failed=data.filter(d=>d[s.key]<59.5).sort((a,b)=>a[s.key]-b[s.key]);
+    const aFail=failed.filter(d=>d.co==='АПУТ');
+    const bFail=failed.filter(d=>d.co==='СББТ');
+
+    function personRow(d,i){
+      const c=pctColor(d[s.key]);
+      return `<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+        <span style="font-size:0.7rem;color:var(--muted);width:16px;text-align:right;flex-shrink:0">${i+1}</span>
+        <span style="font-weight:700;flex:1;font-size:0.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.name}</span>
+        <span style="font-weight:900;font-size:0.82rem;color:${c};background:${c}22;padding:2px 8px;border-radius:6px;flex-shrink:0">${d[s.key]}%</span>
+      </div>`;
+    }
+
+    const leftHTML=`<div style="flex:1;min-width:0">
+      <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;font-weight:700">Компаниар дундаж</div>
+      <div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:0.8rem;font-weight:800;color:var(--апут)">АПУТ</span><span style="font-weight:900;color:${pctColor(aputAvg)}">${aputAvg.toFixed(1)}%</span></div>
+        <div style="background:rgba(255,255,255,0.07);border-radius:99px;height:9px;overflow:hidden"><div style="width:${aputAvg}%;height:100%;border-radius:99px;background:var(--апут)"></div></div>
+      </div>
+      <div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="font-size:0.8rem;font-weight:800;color:var(--сббт)">СББТ</span><span style="font-weight:900;color:${pctColor(sbbtAvg)}">${sbbtAvg.toFixed(1)}%</span></div>
+        <div style="background:rgba(255,255,255,0.07);border-radius:99px;height:9px;overflow:hidden"><div style="width:${sbbtAvg}%;height:100%;border-radius:99px;background:var(--сббт)"></div></div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <div style="flex:1;background:rgba(255,255,255,0.04);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:0.62rem;color:var(--muted);margin-bottom:3px;text-transform:uppercase">Нийт дундаж</div>
+          <div style="font-size:1.2rem;font-weight:900;color:${pctColor(totalAvg)}">${totalAvg.toFixed(1)}%</div>
+        </div>
+        <div style="flex:1;background:rgba(247,37,133,0.08);border:1px solid rgba(247,37,133,0.2);border-radius:10px;padding:10px;text-align:center">
+          <div style="font-size:0.62rem;color:var(--muted);margin-bottom:3px;text-transform:uppercase">Дахин суух</div>
+          <div style="font-size:1.2rem;font-weight:900;color:#f72585">${failed.length}</div>
+        </div>
+      </div>
+    </div>`;
+
+    function colHTML(arr, coName, coColor){
+      if(!arr.length) return `<div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:16px;background:rgba(67,233,123,0.05);border-radius:10px;border:1px solid rgba(67,233,123,0.15)"><span style="font-size:1.2rem">✅</span><span style="font-size:0.75rem;color:#43e97b;font-weight:700;text-align:center">${coName} бүгд тэнцсэн</span></div>`;
+      return `<div style="min-width:0">
+        <div style="font-size:0.7rem;font-weight:800;color:${coColor};text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid ${coColor}33">${coName} — ${arr.length} хүн</div>
+        <div style="max-height:220px;overflow-y:auto">${arr.map((d,i)=>personRow(d,i)).join('')}</div>
+      </div>`;
+    }
+
+    const retryRight=failed.length===0
+      ?`<div style="flex:2;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:20px;background:rgba(67,233,123,0.05);border-radius:12px;border:1px solid rgba(67,233,123,0.15)"><span style="font-size:1.8rem">✅</span><span style="font-size:0.85rem;color:#43e97b;font-weight:700">Бүх оролцогч тэнцсэн</span></div>`
+      :`<div style="flex:2;min-width:0">
+          <div style="font-size:0.7rem;color:#f72585;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;font-weight:700">⚠️ Дахин сургалтанд суух хүмүүс</div>
+          <div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:14px;align-items:flex-start">
+            ${colHTML(aFail,'АПУТ','var(--апут)')}
+            <div style="background:rgba(255,255,255,0.07);height:100%"></div>
+            ${colHTML(bFail,'СББТ','var(--сббт)')}
+          </div>
+        </div>`;
+
+    el.innerHTML+=`<div style="background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:16px;overflow:hidden;margin-bottom:18px">
+      <div style="padding:13px 20px;background:${s.color}18;border-bottom:1px solid ${s.color}33;display:flex;align-items:center;gap:10px">
+        <span style="width:11px;height:11px;border-radius:50%;background:${s.color};display:inline-block;flex-shrink:0"></span>
+        <span style="font-weight:900;font-size:1rem;color:${s.color}">${s.label}</span>
+        <span style="margin-left:auto;font-size:0.75rem;color:var(--muted)">Нийт дундаж: <strong style="color:${pctColor(totalAvg)}">${totalAvg.toFixed(1)}%</strong></span>
+      </div>
+      <div style="display:flex;gap:22px;padding:18px 20px;align-items:flex-start">
+        ${leftHTML}
+        <div style="width:1px;background:rgba(255,255,255,0.07);align-self:stretch;flex-shrink:0"></div>
+        ${retryRight}
+      </div>
+    </div>`;
+  });
+}
+
+// COMPANY TAB
+function initCompany(){
+  ['АПУТ','СББТ'].forEach(co=>{
+    const prefix=co==='АПУТ'?'aput':'sbbt';
+    const arr=data.filter(d=>d.co===co);
+    const barsEl=document.getElementById(prefix+'-sec-bars');
+    sections.forEach(s=>{
+      const a=avg(arr.map(d=>d[s.key]));
+      barsEl.innerHTML+=`<div class="bar-row">
+        <div class="bar-lbl">${s.label}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${a}%;background:${s.color}"></div></div>
+        <div class="bar-pct" style="color:${pctColor(a)}">${a.toFixed(0)}%</div>
+      </div>`;
+    });
+    const tbody=document.getElementById(prefix+'-table');
+    arr.sort((a,b)=>b.score-a.score).forEach((d,i)=>{
+      const c=scoreColor(d.score);
+      tbody.innerHTML+=`<tr>
+        <td><span class="rnum">${i+1}</span></td>
+        <td style="font-weight:700">${d.name}</td>
+        <td><span class="score-pill" style="background:${c}22;color:${c}">${d.score}</span></td>
+        <td style="font-size:0.75rem;color:var(--muted)">${d.score>=60?'✅':'❌'}</td>
+      </tr>`;
+    });
+  });
+}
+
+// RETRY TAB
+function initRetry(){
+  const el=document.getElementById('retry-cards');
+  sections.forEach(s=>{
+    const failed=data.filter(d=>d[s.key]<59.5).sort((a,b)=>a[s.key]-b[s.key]);
+    const aFail=failed.filter(d=>d.co==='АПУТ');
+    const bFail=failed.filter(d=>d.co==='СББТ');
+
+    function personRow(d,i){
+      const c=pctColor(d[s.key]);
+      return `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)">
+        <span style="font-size:0.7rem;color:var(--muted);width:16px;text-align:right;flex-shrink:0">${i+1}</span>
+        <span style="font-weight:700;flex:1;font-size:0.87rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.name}</span>
+        <span style="font-weight:900;font-size:0.85rem;color:${c};background:${c}22;padding:2px 8px;border-radius:6px;flex-shrink:0">${d[s.key]}%</span>
+      </div>`;
+    }
+
+    function colHTML(arr, coName, coColor){
+      if(!arr.length) return `<div style="display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;padding:16px;background:rgba(67,233,123,0.05);border-radius:10px;border:1px solid rgba(67,233,123,0.15)"><span>✅</span><span style="font-size:0.75rem;color:#43e97b;font-weight:700;text-align:center">${coName} бүгд тэнцсэн</span></div>`;
+      return `<div style="min-width:0">
+        <div style="font-size:0.7rem;font-weight:800;color:${coColor};text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;padding-bottom:5px;border-bottom:1px solid ${coColor}33">${coName} — ${arr.length} хүн</div>
+        <div style="max-height:260px;overflow-y:auto">${arr.map((d,i)=>personRow(d,i)).join('')}</div>
+      </div>`;
+    }
+
+    if(failed.length===0){
+      el.innerHTML+=`<div style="background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:14px;margin-bottom:14px;overflow:hidden">
+        <div style="padding:12px 20px;background:${s.color}18;border-bottom:1px solid ${s.color}33;display:flex;align-items:center;gap:10px">
+          <span style="width:10px;height:10px;border-radius:50%;background:${s.color};display:inline-block"></span>
+          <span style="font-weight:900;color:${s.color}">${s.label}</span>
+          <span style="margin-left:auto;font-size:0.78rem;color:#43e97b;font-weight:700">✅ Бүх оролцогч тэнцсэн</span>
+        </div>
+      </div>`;
+      return;
+    }
+
+    el.innerHTML+=`<div style="background:var(--card);border:1px solid rgba(255,255,255,0.06);border-radius:14px;margin-bottom:16px;overflow:hidden">
+      <div style="padding:12px 20px;background:rgba(247,37,133,0.07);border-bottom:1px solid rgba(247,37,133,0.2);display:flex;align-items:center;gap:10px">
+        <span style="width:10px;height:10px;border-radius:50%;background:${s.color};display:inline-block;flex-shrink:0"></span>
+        <span style="font-weight:900;font-size:1rem;color:${s.color}">${s.label}</span>
+        <span style="margin-left:auto;font-size:0.8rem;color:#f72585;font-weight:700;background:rgba(247,37,133,0.12);padding:3px 12px;border-radius:99px">${failed.length} хүн дахин суух</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1px 1fr;gap:16px;padding:16px 20px;align-items:flex-start">
+        ${colHTML(aFail,'АПУТ','var(--апут)')}
+        <div style="background:rgba(255,255,255,0.07);height:100%"></div>
+        ${colHTML(bFail,'СББТ','var(--сббт)')}
+      </div>
+    </div>`;
+  });
+}
+
+function showTab(id,btn){
+  document.querySelectorAll('.tab-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tabs .tab-btn').forEach(el=>el.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+}
+
+initOverview();
+renderLeader(data);
+initSections();
+initCompany();
+initRetry();
+</script>
+</body>
+</html>
